@@ -13,7 +13,7 @@ use std::ops::RangeInclusive;
 const VALID_PASSWORD_LENGTH: RangeInclusive<usize> = 8..=16;
 
 /// This const indicates that a letter requirement was not met
-const NOT_SECURE: bool = false;
+const NOT_CONTAINS: bool = false;
 
 /// Use this command to insert a password and check if it is secure
 #[derive(Debug, Parser)]
@@ -49,7 +49,7 @@ impl SecureLoginCli {
     fn validate_password_character_requirements(&self) -> Result<()> {
         // Iterate through the password and check if each of the requirements is met
         let (contains_lowercase, contains_uppercase, contains_digit) = self.password.chars().fold(
-            (NOT_SECURE, NOT_SECURE, NOT_SECURE),
+            (NOT_CONTAINS, NOT_CONTAINS, NOT_CONTAINS),
             |(contains_lowercase, contains_uppercase, contains_digit), character| {
                 (
                     contains_lowercase || character.is_lowercase(),
